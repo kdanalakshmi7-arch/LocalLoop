@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations | LocalLoop Karnataka</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/dhanalakshmi.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="index.html" class="logo">Local<span>Loop.</span></a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="destinations.html" class="active">Destinations</a>
+            <a href="homestays.html">Homestays</a>
+            <a href="guides.html">Local Guides</a>
+            <a href="experiences.html">Experiences</a>
+            <a href="planner.html">Trip Planner</a>
+        </nav>
+
+        <a href="planner.html" class="nav-button">Plan Your Trip</a>
+    </header>
+
+
+    <!-- Destinations Hero -->
+    <section class="destination-hero">
+        <div>
+            <p class="section-label">EXPLORE THE LAND OF STORIES</p>
+            <h1>Find Your Next<br><span>Beautiful Escape.</span></h1>
+            <p>
+                From ancient architecture to breathtaking landscapes,
+                discover the many faces of Karnataka.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- Search and Filters -->
+    <section class="destination-explorer">
+
+        <div class="explorer-heading">
+            <p class="section-label">YOUR JOURNEY STARTS HERE</p>
+            <h2>Where would you like to go?</h2>
+            <p>Explore places that match your travel mood.</p>
+        </div>
+
+        <div class="destination-search">
+            <span>⌕</span>
+            <input type="text" id="destinationSearch" placeholder="Search destinations... e.g. Coorg, Hampi">
+            <button type="button" id="searchButton">Search</button>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Places</button>
+            <button class="filter-btn" data-filter="nature">Nature</button>
+            <button class="filter-btn" data-filter="heritage">Heritage</button>
+            <button class="filter-btn" data-filter="beaches">Beaches</button>
+            <button class="filter-btn" data-filter="adventure">Adventure</button>
+        </div>
+
+
+        <!-- Destination Cards -->
+
+      
+        <div class="all-destinations" id="destinationGrid">
+    
+
+            <article class="place-card" data-category="nature" data-name="coorg kodagu">
+                <div class="place-image place-coorg">
+                    <span class="place-category">Nature</span>
+                </div>
+                <div class="place-details">
+                    <p class="place-location">KODAGU, KARNATAKA</p>
+                    <h3>Coorg</h3>
+                    <p>
+                        Known for its coffee estates, misty hills,
+                        waterfalls and peaceful landscapes.
+                    </p>
+                    <div class="place-meta">
+                        <span>Estimated budget</span>
+                        <strong>₹3,000–₹6,000</strong>
+                    </div>
+                    <a href="#travel-note" class="place-link">Explore destination →</a>
+                </div>
+            </article>
+
+
+            <article class="place-card" data-category="nature adventure" data-name="chikkamagaluru chikmagalur">
+                <div class="place-image place-chikmagalur">
+                    <span class="place-category">Nature</span>
+                </div>
+                <div class="place-details">
+                    <p class="place-location">CHIKKAMAGALURU, KARNATAKA</p>
+                    <h3>Chikkamagaluru</h3>
+                    <p>
+                        A beautiful hill destination famous for
+                        coffee plantations and mountain views.
+                    </p>
+                    <div class="place-meta">
+                        <span>Estimated budget</span>
+                        <strong>₹3,000–₹6,000</strong>
+                    </div>
+                    <a href="#travel-note" class="place-link">Explore destination →</a>
+                </div>
+            </article>
+
+
+            <article class="place-card" data-category="heritage" data-name="hampi vijayanagara">
+                <div class="place-image place-hampi">
+                    <span class="place-category">Heritage</span>
+                </div>
+                <div class="place-details">
+                    <p class="place-location">VIJAYANAGARA, KARNATAKA</p>
+                    <h3>Hampi</h3>
+                    <p>
+                        Explore magnificent ruins, ancient temples
+                        and the history of the Vijayanagara Empire.
+                    </p>
+                    <div class="place-meta">
+                        <span>Estimated budget</span>
+                        <strong>₹2,500–₹5,000</strong>
+                    </div>
+                    <a href="#travel-note" class="place-link">Explore destination →</a>
+                </div>
+            </article>
+
+
+            <article class="place-card" data-category="heritage" data-name="mysuru mysore">
+                <div class="place-image place-mysore">
+                    <span class="place-category">Heritage</span>
+                </div>
+                <div class="place-details">
+                    <p class="place-location">MYSURU, KARNATAKA</p>
+                    <h3>Mysuru</h3>
+                    <p>
+                        Experience royal architecture, vibrant markets,
+                        palaces and rich cultural traditions.
+                    </p>
+                    <div class="place-meta">
+                        <span>Estimated budget</span>
+                        <strong>₹2,000–₹4,500</strong>
+                    </div>
+                    <a href="#travel-note" class="place-link">Explore destination →</a>
+                </div>
+            </article>
+
+
+            <article class="place-card" data-category="beaches adventure" data-name="gokarna">
+                <div class="place-image place-gokarna">
+                    <span class="place-category">Beaches</span>
+                </div>
+                <div class="place-details">
+                    <p class="place-location">UTTARA KANNADA, KARNATAKA</p>
+                    <h3>Gokarna</h3>
+                    <p>
+                        Discover scenic beaches, coastal trails
+                        and peaceful seaside surroundings.
+                    </p>
+                    <div class="place-meta">
+                        <span>Estimated budget</span>
+                        <strong>₹2,500–₹5,000</strong>
+                    </div>
+                    <a href="#travel-note" class="place-link">Explore destination →</a>
+                </div>
+            </article>
+
+
+            <article class="place-card" data-category="nature adventure" data-name="jog falls shivamogga">
+                <div class="place-image place-jog">
+                    <span class="place-category">Adventure</span>
+                </div>
+                <div class="place-details">
+                    <p class="place-location">SHIVAMOGGA, KARNATAKA</p>
+                    <h3>Jog Falls</h3>
+                    <p>
+                        Witness one of India's spectacular waterfalls
+                        surrounded by the lush Western Ghats.
+                    </p>
+                    <div class="place-meta">
+                        <span>Estimated budget</span>
+                        <strong>₹2,000–₹4,000</strong>
+                    </div>
+                    <a href="#travel-note" class="place-link">Explore destination →</a>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="no-results" id="noResults" hidden>
+            No destinations found. Try another search!
+        </p>
+
+    </section>
+
+
+    <!-- Hidden Gems -->
+    <section class="destination-gems" id="travel-note">
+        <div class="gems-content">
+            <p class="section-label">DISCOVER SOMETHING DIFFERENT</p>
+            <h2>Beyond the usual destinations.</h2>
+            <p>
+                Karnataka is full of quiet villages, scenic routes
+                and local stories. Let LocalLoop help you discover
+                places that deserve more attention.
+            </p>
+            <a href="planner.html" class="primary-button">Plan a Journey</a>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-main">
+            <div>
+                <a href="index.html" class="logo footer-logo">
+                    Local<span>Loop.</span>
+                </a>
+                <p>
+                    Discover Karnataka through its places,
+                    people and traditions.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="destinations.html">Destinations</a>
+                <a href="homestays.html">Homestays</a>
+                <a href="guides.html">Local Guides</a>
+                <a href="experiences.html">Experiences</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Plan Your Journey</h4>
+                <a href="planner.html">Trip Planner</a>
+                <a href="index.html">Home</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 LocalLoop. Celebrating local journeys.</p>
+            <p>Made with a love for Karnataka.</p>
+        </div>
+
+    </footer>
+
+    <script src="js/dhanalakshmi.js"></script>
+    </body>
+</html>
