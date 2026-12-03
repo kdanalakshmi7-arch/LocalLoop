@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LocalLoop destination administration dashboard.">
+    <title>Admin Dashboard | LocalLoop</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <header class="admin-navbar">
+        <a href="index.html" class="admin-logo">Local<span>Loop.</span></a>
+
+        <nav>
+            <a href="index.html">View Website</a>
+            <a href="destinations.html">Destinations</a>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+
+        <section class="admin-heading">
+            <p class="admin-label">LOCALLOOP ADMINISTRATION</p>
+            <h1>Destination Management</h1>
+            <p>
+                Maintain destination information and keep Karnataka's
+                travel listings organised.
+            </p>
+        </section>
+
+        <section class="admin-stats">
+            <article class="admin-stat">
+                <span>Total Destinations</span>
+                <strong id="totalDestinations">0</strong>
+            </article>
+
+            <article class="admin-stat">
+                <span>Nature Destinations</span>
+                <strong id="natureCount">0</strong>
+            </article>
+
+            <article class="admin-stat">
+                <span>Heritage Destinations</span>
+                <strong id="heritageCount">0</strong>
+            </article>
+
+            <article class="admin-stat">
+                <span>Other Categories</span>
+                <strong id="otherCount">0</strong>
+            </article>
+        </section>
+
+        <section class="admin-panel">
+
+            <div class="admin-panel-heading">
+                <div>
+                    <p class="admin-label">DESTINATION RECORDS</p>
+                    <h2 id="formHeading">Add a Destination</h2>
+                </div>
+                <span class="admin-status">Local Admin Prototype</span>
+            </div>
+
+            <form id="destinationForm" novalidate>
+
+                <input type="hidden" id="destinationId">
+
+                <div class="admin-form-grid">
+
+                    <div class="admin-field">
+                        <label for="destinationName">Destination Name *</label>
+                        <input
+                            type="text"
+                            id="destinationName"
+                            placeholder="e.g. Coorg"
+                            maxlength="70"
+                            required
+                        >
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="destinationCategory">Category *</label>
+                        <select id="destinationCategory" required>
+                            <option value="">Select category</option>
+                            <option value="nature">Nature</option>
+                            <option value="heritage">Heritage</option>
+                            <option value="beaches">Beaches</option>
+                            <option value="adventure">Adventure</option>
+                            <option value="culture">Culture</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="destinationLocality">Locality *</label>
+                        <input
+                            type="text"
+                            id="destinationLocality"
+                            placeholder="e.g. Madikeri, Kodagu"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="destinationBestTime">Best Time to Visit</label>
+                        <input
+                            type="text"
+                            id="destinationBestTime"
+                            placeholder="e.g. October–March"
+                            maxlength="80"
+                        >
+                    </div>
+
+                    <div class="admin-field full-width">
+                        <label for="destinationDescription">Description *</label>
+                        <textarea
+                            id="destinationDescription"
+                            rows="3"
+                            maxlength="500"
+                            placeholder="Write a short destination description..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="admin-field full-width">
+                        <label for="destinationAttractions">Popular Attractions</label>
+                        <textarea
+                            id="destinationAttractions"
+                            rows="2"
+                            maxlength="300"
+                            placeholder="Separate attractions with commas"
+                        ></textarea>
+                    </div>
+
+                    <div class="admin-field full-width">
+                        <label for="destinationTip">Visitor Information / Tip</label>
+                        <textarea
+                            id="destinationTip"
+                            rows="2"
+                            maxlength="300"
+                            placeholder="Useful information for visitors..."
+                        ></textarea>
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="destinationLatitude">Latitude *</label>
+                        <input
+                            type="number"
+                            id="destinationLatitude"
+                            step="any"
+                            min="-90"
+                            max="90"
+                            placeholder="e.g. 12.4244"
+                            required
+                        >
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="destinationLongitude">Longitude *</label>
+                        <input
+                            type="number"
+                            id="destinationLongitude"
+                            step="any"
+                            min="-180"
+                            max="180"
+                            placeholder="e.g. 75.7382"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <p class="admin-message" id="formMessage" role="status" aria-live="polite"></p>
+
+                <div class="admin-form-actions">
+                    <button type="submit" class="admin-primary-button" id="saveButton">
+                        Save Destination
+                    </button>
+
+                    <button type="button" class="admin-secondary-button" id="cancelEditButton" hidden>
+                        Cancel Edit
+                    </button>
+
+                    <button type="reset" class="admin-secondary-button" id="clearFormButton">
+                        Clear Form
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="admin-panel records-panel">
+
+            <div class="admin-panel-heading">
+                <div>
+                    <p class="admin-label">MANAGE INFORMATION</p>
+                    <h2>Saved Destinations</h2>
+                </div>
+            </div>
+
+            <div class="admin-search">
+                <input
+                    type="search"
+                    id="adminSearch"
+                    placeholder="Search saved destinations..."
+                    aria-label="Search saved destinations"
+                >
+            </div>
+
+            <div id="destinationRecords" class="destination-records"></div>
+
+            <p id="emptyRecords" class="empty-records" hidden>
+                No destinations found.
+            </p>
+
+        </section>
+
+        <section class="admin-notice">
+            <strong>Important information</strong>
+            <p>
+                This prototype stores records in this browser using
+                localStorage. It does not publish changes to other users
+                or devices. A secure administrator account and shared
+                database will be needed for a production website.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="admin-footer">
+        © 2026 LocalLoop | Destination Administration
+    </footer>
+
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

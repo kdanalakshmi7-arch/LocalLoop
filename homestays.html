@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Homestays | LocalLoop Karnataka</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/shivteja.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="index.html" class="logo">Local<span>Loop</span></a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="destinations.html">Destinations</a>
+            <a href="homestays.html" class="active">Homestays</a>
+            <a href="guides.html">Local Guides</a>
+            <a href="experiences.html">Experiences</a>
+            <a href="planner.html">Trip Planner</a>
+        </nav>
+
+        <a href="planner.html" class="nav-button">Plan Your Trip</a>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="stay-hero">
+        <h1>Stay Local, Feel at Home.</h1>
+
+        <p>
+            Experience the warmth of Karnataka through beautiful
+            homestays, peaceful landscapes and authentic local hospitality.
+        </p>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="stay-intro">
+        <h2>Find Your Home Away From Home</h2>
+
+        <p>
+            Discover unique stays across Karnataka, from peaceful coffee
+            estates in Coorg to beautiful coastal cottages in Gokarna.
+            Enjoy local food, traditional hospitality and unforgettable memories.
+        </p>
+    </section>
+
+
+    <!-- HOMESTAYS SECTION -->
+    <section class="section-padding">
+
+        <div class="stay-section-heading">
+            <h2>Explore Our Homestays</h2>
+
+            <p>
+                Choose a stay that matches your travel style.
+            </p>
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+        <div class="stay-controls">
+
+            <input
+                type="text"
+                id="staySearch"
+                placeholder="Search homestays or destinations..."
+                aria-label="Search homestays"
+            >
+
+            <select id="stayFilter" aria-label="Filter by location">
+                <option value="all">All Locations</option>
+                <option value="coorg">Coorg</option>
+                <option value="chikkamagaluru">Chikkamagaluru</option>
+                <option value="gokarna">Gokarna</option>
+                <option value="mysuru">Mysuru</option>
+            </select>
+
+        </div>
+
+
+        <!-- HOMESTAY CARDS -->
+        <div class="stay-grid" id="stayGrid">
+
+
+            <!-- COORG -->
+            <article class="stay-card" data-location="coorg">
+
+                <div class="stay-image stay-coorg"></div>
+
+                <div class="stay-card-content">
+
+                    <span class="stay-location">Coorg, Karnataka</span>
+
+                    <h3>Green Valley Estate Stay</h3>
+
+                    <p>
+                        Wake up surrounded by coffee plantations,
+                        misty hills and the peaceful beauty of Coorg.
+                    </p>
+
+                    <p class="stay-price">
+                        Estimated from ₹1,800 / night
+                    </p>
+
+                </div>
+            </article>
+
+
+            <!-- CHIKKAMAGALURU -->
+            <article class="stay-card" data-location="chikkamagaluru">
+
+                <div class="stay-image stay-chikmagalur"></div>
+
+                <div class="stay-card-content">
+
+                    <span class="stay-location">
+                        Chikkamagaluru, Karnataka
+                    </span>
+
+                    <h3>Mountain Mist Homestay</h3>
+
+                    <p>
+                        Enjoy a relaxing mountain escape with scenic
+                        views, fresh air and nature all around.
+                    </p>
+
+                    <p class="stay-price">
+                        Estimated from ₹2,000 / night
+                    </p>
+
+                </div>
+            </article>
+
+
+            <!-- GOKARNA -->
+            <article class="stay-card" data-location="gokarna">
+
+                <div class="stay-image stay-gokarna"></div>
+
+                <div class="stay-card-content">
+
+                    <span class="stay-location">Gokarna, Karnataka</span>
+
+                    <h3>Coastal Breeze Cottage</h3>
+
+                    <p>
+                        Experience a peaceful coastal getaway
+                        with beautiful beaches and relaxing surroundings.
+                    </p>
+
+                    <p class="stay-price">
+                        Estimated from ₹1,600 / night
+                    </p>
+
+                </div>
+            </article>
+
+
+            <!-- MYSURU -->
+            <article class="stay-card" data-location="mysuru">
+
+                <div class="stay-image stay-mysuru"></div>
+
+                <div class="stay-card-content">
+
+                    <span class="stay-location">Mysuru, Karnataka</span>
+
+                    <h3>Royal Heritage Home</h3>
+
+                    <p>
+                        Experience traditional architecture,
+                        cultural charm and the hospitality of Mysuru.
+                    </p>
+
+                    <p class="stay-price">
+                        Estimated from ₹1,500 / night
+                    </p>
+
+                </div>
+            </article>
+
+        </div>
+
+
+        <!-- NO RESULTS -->
+        <div class="stay-no-results" id="stayNoResults">
+            <h3>No homestays found!</h3>
+            <p>Try another search or choose a different location.</p>
+        </div>
+
+    </section>
+
+
+    <!-- WHY CHOOSE LOCAL HOMESTAYS -->
+    <section class="stay-why">
+
+        <h2>Why Choose Local Homestays?</h2>
+
+        <p>
+            Travel beyond ordinary accommodation and experience
+            the real culture of Karnataka.
+        </p>
+
+        <div class="stay-benefits">
+
+            <div>
+                <h3>Local Hospitality</h3>
+                <p>
+                    Experience the warmth and welcoming nature
+                    of local communities.
+                </p>
+            </div>
+
+            <div>
+                <h3>Authentic Culture</h3>
+                <p>
+                    Discover regional food, traditions and
+                    everyday local life.
+                </p>
+            </div>
+
+            <div>
+                <h3>Support Communities</h3>
+                <p>
+                    Help local homestay owners and small businesses
+                    grow through responsible tourism.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="stay-intro">
+
+        <h2>Your Karnataka Journey Starts Here</h2>
+
+        <p>
+            Found a destination you love? Explore Karnataka and
+            create your own travel plan.
+        </p>
+
+        <a href="planner.html" class="nav-button">
+            Plan Your Trip
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-main">
+
+            <div>
+                <a href="index.html" class="footer-logo">
+                    LocalLoop
+                </a>
+
+                <p>
+                    Discover Karnataka. Experience locally.
+                    Travel meaningfully.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="destinations.html">Destinations</a>
+                <a href="homestays.html">Homestays</a>
+                <a href="guides.html">Local Guides</a>
+                <a href="experiences.html">Experiences</a>
+                <a href="planner.html">Trip Planner</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 LocalLoop Karnataka. All rights reserved.</p>
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/shivteja.js"></script>
+
+</body>
+</html>

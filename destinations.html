@@ -1,20 +1,156 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Destinations | LocalLoop Karnataka</title>
+    <meta name="description" content="Explore Karnataka destinations, discover attractions, visitor information and locations with LocalLoop.">
+
+    <title>Explore Destinations | LocalLoop Karnataka</title>
 
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/dhanalakshmi.css">
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    >
+
+    <style>
+        .destination-map-section {
+            padding: 65px 7%;
+            background: #f7f1e5;
+        }
+
+        .destination-map-heading {
+            max-width: 750px;
+            margin: 0 auto 30px;
+            text-align: center;
+        }
+
+        .destination-map-heading h2 {
+            color: #493526;
+            margin-bottom: 12px;
+        }
+
+        .destination-map-heading p {
+            color: #76543b;
+            line-height: 1.7;
+        }
+
+        #destinationMap {
+            width: 100%;
+            height: 460px;
+            border-radius: 18px;
+            border: 2px solid #c69a45;
+            z-index: 1;
+        }
+
+        .map-note {
+            text-align: center;
+            margin-top: 12px;
+            color: #76543b;
+            font-size: 13px;
+        }
+
+        .place-more {
+            margin-top: 16px;
+            padding: 13px;
+            background: #f7f1e5;
+            border-radius: 10px;
+            border: 1px solid #e5d6bd;
+        }
+
+        .place-more summary {
+            color: #a65f3f;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .place-more p {
+            margin: 12px 0;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #493526;
+        }
+
+        .place-more a {
+            display: inline-block;
+            margin-top: 5px;
+            color: #a65f3f;
+            font-weight: 600;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .place-more a:hover {
+            text-decoration: underline;
+        }
+
+        .place-more[open] {
+            border-color: #c69a45;
+        }
+
+        .place-link {
+            display: inline-block;
+            margin-top: 14px;
+        }
+
+        .locality-filter-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 18px auto 12px;
+        }
+
+        #localityFilter {
+            width: min(100%, 360px);
+            padding: 13px 16px;
+            border: 1px solid #c69a45;
+            border-radius: 10px;
+            background: #fffdf8;
+            color: #493526;
+            font: inherit;
+            outline-color: #a65f3f;
+        }
+
+        .validation-message {
+            text-align: center;
+            color: #55704c;
+            font-size: 13px;
+            margin: 12px 0 22px;
+        }
+
+        .validation-message.validation-warning {
+            color: #a04432;
+        }
+
+        .no-results[hidden] {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .destination-map-section {
+                padding: 45px 5%;
+            }
+
+            #destinationMap {
+                height: 350px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
     <header class="navbar">
-        <a href="index.html" class="logo">Local<span>Loop.</span></a>
+        <a href="index.html" class="logo">
+            Local<span>Loop.</span>
+        </a>
 
         <nav class="nav-links">
             <a href="index.html">Home</a>
@@ -28,12 +164,16 @@
         <a href="planner.html" class="nav-button">Plan Your Trip</a>
     </header>
 
-
-    <!-- Destinations Hero -->
+    <!-- HERO -->
     <section class="destination-hero">
         <div>
             <p class="section-label">EXPLORE THE LAND OF STORIES</p>
-            <h1>Find Your Next<br><span>Beautiful Escape.</span></h1>
+
+            <h1>
+                Find Your Next<br>
+                <span>Beautiful Escape.</span>
+            </h1>
+
             <p>
                 From ancient architecture to breathtaking landscapes,
                 discover the many faces of Karnataka.
@@ -41,8 +181,7 @@
         </div>
     </section>
 
-
-    <!-- Search and Filters -->
+    <!-- DESTINATION EXPLORER -->
     <section class="destination-explorer">
 
         <div class="explorer-heading">
@@ -51,12 +190,34 @@
             <p>Explore places that match your travel mood.</p>
         </div>
 
+        <!-- SEARCH -->
         <div class="destination-search">
             <span>⌕</span>
-            <input type="text" id="destinationSearch" placeholder="Search destinations... e.g. Coorg, Hampi">
+
+            <input
+                type="text"
+                id="destinationSearch"
+                placeholder="Search destinations... e.g. Coorg, Hampi"
+                aria-label="Search destinations"
+            >
+
             <button type="button" id="searchButton">Search</button>
         </div>
 
+        <!-- LOCALITY FILTER -->
+        <div class="locality-filter-wrap">
+            <select id="localityFilter" aria-label="Filter destinations by locality">
+                <option value="all">All Localities</option>
+                <option value="kodagu">Kodagu – Coorg</option>
+                <option value="chikkamagaluru">Chikkamagaluru</option>
+                <option value="vijayanagara">Vijayanagara – Hampi</option>
+                <option value="mysuru">Mysuru</option>
+                <option value="uttara-kannada">Uttara Kannada – Gokarna</option>
+                <option value="shivamogga">Shivamogga – Jog Falls</option>
+            </select>
+        </div>
+
+        <!-- CATEGORY FILTERS -->
         <div class="filter-buttons">
             <button class="filter-btn active" data-filter="all">All Places</button>
             <button class="filter-btn" data-filter="nature">Nature</button>
@@ -65,164 +226,345 @@
             <button class="filter-btn" data-filter="adventure">Adventure</button>
         </div>
 
+        <p
+            class="validation-message"
+            id="destinationValidation"
+            role="status"
+            aria-live="polite"
+        ></p>
 
-        <!-- Destination Cards -->
-
-      
+        <!-- DESTINATION CARDS -->
         <div class="all-destinations" id="destinationGrid">
-    
 
-            <article class="place-card" data-category="nature" data-name="coorg kodagu">
+            <!-- COORG -->
+            <article
+                class="place-card"
+                data-map-id="coorg"
+                data-category="nature"
+                data-name="coorg kodagu madikeri"
+                data-locality="kodagu"
+                data-lat="12.4244"
+                data-lng="75.7382"
+            >
                 <div class="place-image place-coorg">
                     <span class="place-category">Nature</span>
                 </div>
+
                 <div class="place-details">
                     <p class="place-location">KODAGU, KARNATAKA</p>
                     <h3>Coorg</h3>
-                    <p>
+
+                    <p class="place-description">
                         Known for its coffee estates, misty hills,
                         waterfalls and peaceful landscapes.
                     </p>
+
                     <div class="place-meta">
                         <span>Estimated budget</span>
                         <strong>₹3,000–₹6,000</strong>
                     </div>
-                    <a href="#travel-note" class="place-link">Explore destination →</a>
+
+                    <details class="place-more">
+                        <summary>View Visitor Information</summary>
+
+                        <p><strong>Best time to visit:</strong> October–March</p>
+                        <p><strong>Popular attractions:</strong> Abbey Falls, Raja's Seat and coffee plantations.</p>
+                        <p><strong>Visitor tip:</strong> Carry comfortable walking shoes and rain protection during wet months.</p>
+                        <p><strong>Locality:</strong> Madikeri, Kodagu district.</p>
+                        <p><strong>Approx. coordinates:</strong> 12.4244° N, 75.7382° E</p>
+
+                        <a href="https://www.openstreetmap.org/?mlat=12.4244&mlon=75.7382#map=12/12.4244/75.7382" target="_blank" rel="noopener noreferrer">
+                            View location on map ↗
+                        </a>
+                    </details>
+
+                    <a href="#destinationMap" class="place-link">Explore destination →</a>
                 </div>
             </article>
 
-
-            <article class="place-card" data-category="nature adventure" data-name="chikkamagaluru chikmagalur">
+            <!-- CHIKKAMAGALURU -->
+            <article
+                class="place-card"
+                data-map-id="chikkamagaluru"
+                data-category="nature adventure"
+                data-name="chikkamagaluru chikmagalur"
+                data-locality="chikkamagaluru"
+                data-lat="13.3161"
+                data-lng="75.7720"
+            >
                 <div class="place-image place-chikmagalur">
                     <span class="place-category">Nature</span>
                 </div>
+
                 <div class="place-details">
                     <p class="place-location">CHIKKAMAGALURU, KARNATAKA</p>
                     <h3>Chikkamagaluru</h3>
-                    <p>
+
+                    <p class="place-description">
                         A beautiful hill destination famous for
                         coffee plantations and mountain views.
                     </p>
+
                     <div class="place-meta">
                         <span>Estimated budget</span>
                         <strong>₹3,000–₹6,000</strong>
                     </div>
-                    <a href="#travel-note" class="place-link">Explore destination →</a>
+
+                    <details class="place-more">
+                        <summary>View Visitor Information</summary>
+
+                        <p><strong>Best time to visit:</strong> September–March</p>
+                        <p><strong>Popular attractions:</strong> Mullayanagiri, Baba Budangiri and coffee estates.</p>
+                        <p><strong>Visitor tip:</strong> Check local weather and hill-road conditions before travelling.</p>
+                        <p><strong>Locality:</strong> Chikkamagaluru district.</p>
+                        <p><strong>Approx. coordinates:</strong> 13.3161° N, 75.7720° E</p>
+
+                        <a href="https://www.openstreetmap.org/?mlat=13.3161&mlon=75.7720#map=12/13.3161/75.7720" target="_blank" rel="noopener noreferrer">
+                            View location on map ↗
+                        </a>
+                    </details>
+
+                    <a href="#destinationMap" class="place-link">Explore destination →</a>
                 </div>
             </article>
 
-
-            <article class="place-card" data-category="heritage" data-name="hampi vijayanagara">
+            <!-- HAMPI -->
+            <article
+                class="place-card"
+                data-map-id="hampi"
+                data-category="heritage"
+                data-name="hampi vijayanagara"
+                data-locality="vijayanagara"
+                data-lat="15.3350"
+                data-lng="76.4600"
+            >
                 <div class="place-image place-hampi">
                     <span class="place-category">Heritage</span>
                 </div>
+
                 <div class="place-details">
                     <p class="place-location">VIJAYANAGARA, KARNATAKA</p>
                     <h3>Hampi</h3>
-                    <p>
+
+                    <p class="place-description">
                         Explore magnificent ruins, ancient temples
                         and the history of the Vijayanagara Empire.
                     </p>
+
                     <div class="place-meta">
                         <span>Estimated budget</span>
                         <strong>₹2,500–₹5,000</strong>
                     </div>
-                    <a href="#travel-note" class="place-link">Explore destination →</a>
+
+                    <details class="place-more">
+                        <summary>View Visitor Information</summary>
+
+                        <p><strong>Best time to visit:</strong> October–February</p>
+                        <p><strong>Popular attractions:</strong> Virupaksha Temple, Vittala Temple and Hampi Bazaar.</p>
+                        <p><strong>Visitor tip:</strong> Wear comfortable footwear and carry drinking water while exploring heritage sites.</p>
+                        <p><strong>Locality:</strong> Hampi, Vijayanagara district.</p>
+                        <p><strong>Approx. coordinates:</strong> 15.3350° N, 76.4600° E</p>
+
+                        <a href="https://www.openstreetmap.org/?mlat=15.3350&mlon=76.4600#map=12/15.3350/76.4600" target="_blank" rel="noopener noreferrer">
+                            View location on map ↗
+                        </a>
+                    </details>
+
+                    <a href="#destinationMap" class="place-link">Explore destination →</a>
                 </div>
             </article>
 
-
-            <article class="place-card" data-category="heritage" data-name="mysuru mysore">
+            <!-- MYSURU -->
+            <article
+                class="place-card"
+                data-map-id="mysuru"
+                data-category="heritage"
+                data-name="mysuru mysore"
+                data-locality="mysuru"
+                data-lat="12.2958"
+                data-lng="76.6394"
+            >
                 <div class="place-image place-mysore">
                     <span class="place-category">Heritage</span>
                 </div>
+
                 <div class="place-details">
                     <p class="place-location">MYSURU, KARNATAKA</p>
                     <h3>Mysuru</h3>
-                    <p>
+
+                    <p class="place-description">
                         Experience royal architecture, vibrant markets,
                         palaces and rich cultural traditions.
                     </p>
+
                     <div class="place-meta">
                         <span>Estimated budget</span>
                         <strong>₹2,000–₹4,500</strong>
                     </div>
-                    <a href="#travel-note" class="place-link">Explore destination →</a>
+
+                    <details class="place-more">
+                        <summary>View Visitor Information</summary>
+
+                        <p><strong>Best time to visit:</strong> October–March</p>
+                        <p><strong>Popular attractions:</strong> Mysuru Palace, Chamundi Hills and Brindavan Gardens.</p>
+                        <p><strong>Visitor tip:</strong> Check attraction opening hours before planning your visit.</p>
+                        <p><strong>Locality:</strong> Mysuru city and district.</p>
+                        <p><strong>Approx. coordinates:</strong> 12.2958° N, 76.6394° E</p>
+
+                        <a href="https://www.openstreetmap.org/?mlat=12.2958&mlon=76.6394#map=12/12.2958/76.6394" target="_blank" rel="noopener noreferrer">
+                            View location on map ↗
+                        </a>
+                    </details>
+
+                    <a href="#destinationMap" class="place-link">Explore destination →</a>
                 </div>
             </article>
 
-
-            <article class="place-card" data-category="beaches adventure" data-name="gokarna">
+            <!-- GOKARNA -->
+            <article
+                class="place-card"
+                data-map-id="gokarna"
+                data-category="beaches adventure"
+                data-name="gokarna uttara kannada"
+                data-locality="uttara-kannada"
+                data-lat="14.5479"
+                data-lng="74.3188"
+            >
                 <div class="place-image place-gokarna">
                     <span class="place-category">Beaches</span>
                 </div>
+
                 <div class="place-details">
                     <p class="place-location">UTTARA KANNADA, KARNATAKA</p>
                     <h3>Gokarna</h3>
-                    <p>
+
+                    <p class="place-description">
                         Discover scenic beaches, coastal trails
                         and peaceful seaside surroundings.
                     </p>
+
                     <div class="place-meta">
                         <span>Estimated budget</span>
                         <strong>₹2,500–₹5,000</strong>
                     </div>
-                    <a href="#travel-note" class="place-link">Explore destination →</a>
+
+                    <details class="place-more">
+                        <summary>View Visitor Information</summary>
+
+                        <p><strong>Best time to visit:</strong> October–March</p>
+                        <p><strong>Popular attractions:</strong> Om Beach, Kudle Beach and Mahabaleshwar Temple.</p>
+                        <p><strong>Visitor tip:</strong> Follow beach safety instructions and check sea conditions before swimming.</p>
+                        <p><strong>Locality:</strong> Gokarna, Uttara Kannada district.</p>
+                        <p><strong>Approx. coordinates:</strong> 14.5479° N, 74.3188° E</p>
+
+                        <a href="https://www.openstreetmap.org/?mlat=14.5479&mlon=74.3188#map=12/14.5479/74.3188" target="_blank" rel="noopener noreferrer">
+                            View location on map ↗
+                        </a>
+                    </details>
+
+                    <a href="#destinationMap" class="place-link">Explore destination →</a>
                 </div>
             </article>
 
-
-            <article class="place-card" data-category="nature adventure" data-name="jog falls shivamogga">
+            <!-- JOG FALLS -->
+            <article
+                class="place-card"
+                data-map-id="jog-falls"
+                data-category="nature adventure"
+                data-name="jog falls shivamogga"
+                data-locality="shivamogga"
+                data-lat="14.2290"
+                data-lng="74.8120"
+            >
                 <div class="place-image place-jog">
                     <span class="place-category">Adventure</span>
                 </div>
+
                 <div class="place-details">
                     <p class="place-location">SHIVAMOGGA, KARNATAKA</p>
                     <h3>Jog Falls</h3>
-                    <p>
+
+                    <p class="place-description">
                         Witness one of India's spectacular waterfalls
                         surrounded by the lush Western Ghats.
                     </p>
+
                     <div class="place-meta">
                         <span>Estimated budget</span>
                         <strong>₹2,000–₹4,000</strong>
                     </div>
-                    <a href="#travel-note" class="place-link">Explore destination →</a>
+
+                    <details class="place-more">
+                        <summary>View Visitor Information</summary>
+
+                        <p><strong>Best time to visit:</strong> July–January, depending on rainfall and access conditions.</p>
+                        <p><strong>Popular attractions:</strong> Jog Falls viewpoints and surrounding Western Ghats scenery.</p>
+                        <p><strong>Visitor tip:</strong> Follow local safety notices, especially during heavy rainfall.</p>
+                        <p><strong>Locality:</strong> Near Sagara, Shivamogga district.</p>
+                        <p><strong>Approx. coordinates:</strong> 14.2290° N, 74.8120° E</p>
+
+                        <a href="https://www.openstreetmap.org/?mlat=14.2290&mlon=74.8120#map=12/14.2290/74.8120" target="_blank" rel="noopener noreferrer">
+                            View location on map ↗
+                        </a>
+                    </details>
+
+                    <a href="#destinationMap" class="place-link">Explore destination →</a>
                 </div>
             </article>
 
         </div>
 
         <p class="no-results" id="noResults" hidden>
-            No destinations found. Try another search!
+            No destinations found. Try another search or locality!
         </p>
 
     </section>
 
-
-    <!-- Hidden Gems -->
+    <!-- HIDDEN GEMS -->
     <section class="destination-gems" id="travel-note">
         <div class="gems-content">
             <p class="section-label">DISCOVER SOMETHING DIFFERENT</p>
+
             <h2>Beyond the usual destinations.</h2>
+
             <p>
                 Karnataka is full of quiet villages, scenic routes
                 and local stories. Let LocalLoop help you discover
                 places that deserve more attention.
             </p>
+
             <a href="planner.html" class="primary-button">Plan a Journey</a>
         </div>
     </section>
 
+    <!-- INTERACTIVE MAP -->
+    <section class="destination-map-section">
+        <div class="destination-map-heading">
+            <p class="section-label">EXPLORE KARNATAKA</p>
+            <h2>Find Destinations on the Map</h2>
 
-    <!-- Footer -->
+            <p>
+                Explore the locations of our featured destinations.
+                Select a marker to view its name and visitor information.
+            </p>
+        </div>
+
+        <div id="destinationMap" aria-label="Map showing featured Karnataka destinations"></div>
+
+        <p class="map-note">
+            Map data and tiles © OpenStreetMap contributors.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
     <footer class="footer">
-
         <div class="footer-main">
+
             <div>
                 <a href="index.html" class="logo footer-logo">
                     Local<span>Loop.</span>
                 </a>
+
                 <p>
                     Discover Karnataka through its places,
                     people and traditions.
@@ -242,15 +584,25 @@
                 <a href="planner.html">Trip Planner</a>
                 <a href="index.html">Home</a>
             </div>
+
         </div>
 
         <div class="footer-bottom">
             <p>© 2026 LocalLoop. Celebrating local journeys.</p>
             <p>Made with a love for Karnataka.</p>
         </div>
-
     </footer>
 
+    <!-- SCRIPTS: KEEP THIS ORDER -->
     <script src="js/dhanalakshmi.js"></script>
-    </body>
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+    ></script>
+
+    <script src="js/map.js"></script>
+
+</body>
 </html>

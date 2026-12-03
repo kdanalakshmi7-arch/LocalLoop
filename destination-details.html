@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore destination details, attractions and visitor information across Karnataka with LocalLoop.">
+
+    <title>Destination Details | LocalLoop</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/destination-details.css">
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar container">
+            <a href="index.html" class="logo">Local<span>Loop</span></a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="destinations.html" class="active">Destinations</a>
+                <a href="homestays.html">Homestays</a>
+                <a href="guides.html">Local Guides</a>
+                <a href="experiences.html">Experiences</a>
+                <a href="planner.html">Trip Planner</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="detail-hero" id="detailHero">
+            <div class="detail-hero-overlay">
+                <div class="container">
+                    <a href="destinations.html" class="back-link">
+                        ← Back to Destinations
+                    </a>
+
+                    <span class="detail-category" id="detailCategory">Destination</span>
+
+                    <h1 id="detailName">Discover Karnataka</h1>
+
+                    <p id="detailLocation">Explore beautiful places across Karnataka</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="detail-content container">
+
+            <div class="detail-main">
+
+                <article class="detail-card">
+                    <span class="section-eyebrow">Discover the destination</span>
+                    <h2>About This Place</h2>
+                    <p id="detailDescription">
+                        Discover the beauty, culture and experiences of Karnataka.
+                    </p>
+                </article>
+
+                <article class="detail-card">
+                    <span class="section-eyebrow">Explore more</span>
+                    <h2>Popular Attractions</h2>
+                    <ul id="detailAttractions" class="attractions-list">
+                        <li>Explore local attractions</li>
+                    </ul>
+                </article>
+
+                <article class="detail-card visitor-card">
+                    <span class="section-eyebrow">Plan your visit</span>
+                    <h2>Visitor Information</h2>
+
+                    <div class="visitor-info">
+                        <div>
+                            <span class="info-icon">🕒</span>
+                            <div>
+                                <strong>Best Time to Visit</strong>
+                                <p id="detailBestTime">Information unavailable</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="info-icon">💡</span>
+                            <div>
+                                <strong>Local Travel Tip</strong>
+                                <p id="detailTip">Explore responsibly and respect local culture.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="info-icon">📍</span>
+                            <div>
+                                <strong>Location</strong>
+                                <p id="detailCoordinates">Location information</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <aside class="detail-sidebar">
+                <div class="detail-card map-card">
+                    <span class="section-eyebrow">Find your way</span>
+                    <h2>Explore on Map</h2>
+
+                    <div id="detailMap" aria-label="Map showing destination location"></div>
+
+                    <a
+                        href="#"
+                        id="detailMapLink"
+                        class="detail-button secondary-button"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open Navigation ↗
+                    </a>
+                </div>
+
+                <div class="detail-card planner-card">
+                    <span class="planner-icon">🧭</span>
+                    <h2>Make It Part of Your Trip</h2>
+                    <p>Add this destination to your travel plan and organize your Karnataka journey.</p>
+
+                    <a href="planner.html" id="detailPlannerLink" class="detail-button">
+                        Continue to Trip Planner →
+                    </a>
+                </div>
+            </aside>
+
+        </section>
+
+        <section class="detail-not-found container" id="detailNotFound" hidden>
+            <div class="detail-card">
+                <h2>Destination Not Found</h2>
+                <p>This destination may have been removed or the link may be incorrect.</p>
+                <a href="destinations.html" class="detail-button">
+                    Browse Destinations
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 LocalLoop | Discover Karnataka, Support Local</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/destination-details.js"></script>
+
+</body>
+</html>

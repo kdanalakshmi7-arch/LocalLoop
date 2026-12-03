@@ -1,0 +1,441 @@
+
+/* =========================================
+   LOCALLOOP ADMIN DASHBOARD
+========================================= */
+
+:root {
+    --admin-brown: #493526;
+    --admin-terracotta: #a65f3f;
+    --admin-gold: #c69a45;
+    --admin-cream: #f7f1e5;
+    --admin-white: #fffdf8;
+    --admin-sage: #78846a;
+    --admin-text: #30291f;
+    --admin-muted: #806e5b;
+    --admin-border: #e5d6bd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--admin-cream);
+    color: var(--admin-text);
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.admin-navbar {
+    min-height: 75px;
+    padding: 15px 7%;
+    background: var(--admin-brown);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.admin-logo {
+    color: white;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 27px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admin-logo span {
+    color: var(--admin-gold);
+}
+
+.admin-navbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.admin-navbar nav a {
+    color: #fff5e8;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.admin-navbar nav a:hover {
+    color: var(--admin-gold);
+}
+
+.admin-container {
+    width: min(1150px, 90%);
+    margin: 0 auto;
+    padding: 55px 0 70px;
+}
+
+.admin-heading {
+    margin-bottom: 35px;
+}
+
+.admin-label {
+    color: var(--admin-terracotta);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.admin-heading h1 {
+    color: var(--admin-brown);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(30px, 5vw, 45px);
+    margin: 0 0 12px;
+}
+
+.admin-heading > p:last-child {
+    color: var(--admin-muted);
+    line-height: 1.7;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 30px;
+}
+
+.admin-stat {
+    padding: 22px;
+    border: 1px solid var(--admin-border);
+    border-radius: 13px;
+    background: var(--admin-white);
+}
+
+.admin-stat span {
+    display: block;
+    color: var(--admin-muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.admin-stat strong {
+    color: var(--admin-brown);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 30px;
+}
+
+.admin-panel {
+    background: var(--admin-white);
+    border: 1px solid var(--admin-border);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 25px rgba(73, 53, 38, 0.04);
+}
+
+.admin-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-panel-heading h2 {
+    color: var(--admin-brown);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 26px;
+    margin: 0;
+}
+
+.admin-status {
+    background: #f1eadb;
+    color: var(--admin-sage);
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.admin-field label {
+    color: var(--admin-brown);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea,
+.admin-search input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--admin-border);
+    border-radius: 9px;
+    background: #fffefa;
+    color: var(--admin-text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.admin-field textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.admin-field input:focus,
+.admin-field select:focus,
+.admin-field textarea:focus,
+.admin-search input:focus {
+    border-color: var(--admin-gold);
+    box-shadow: 0 0 0 3px rgba(198, 154, 69, 0.12);
+}
+
+.admin-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.admin-primary-button,
+.admin-secondary-button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.admin-primary-button {
+    background: var(--admin-terracotta);
+    color: white;
+}
+
+.admin-primary-button:hover {
+    background: var(--admin-brown);
+}
+
+.admin-secondary-button {
+    background: #eee5d5;
+    color: var(--admin-brown);
+}
+
+.admin-secondary-button:hover {
+    background: #e3d4bb;
+}
+
+.admin-message {
+    min-height: 20px;
+    margin: 14px 0 0;
+    font-size: 13px;
+    color: var(--admin-sage);
+}
+
+.admin-message.error {
+    color: #a33c32;
+}
+
+.admin-search {
+    max-width: 450px;
+    margin-bottom: 22px;
+}
+
+.destination-records {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.record-card {
+    padding: 20px;
+    border: 1px solid var(--admin-border);
+    border-radius: 12px;
+    background: #fffefa;
+}
+
+.record-card h3 {
+    margin: 0 0 8px;
+    color: var(--admin-brown);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 21px;
+}
+
+.record-meta {
+    color: var(--admin-terracotta);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+    margin-bottom: 10px;
+}
+
+.record-description {
+    color: var(--admin-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.record-coordinates {
+    color: var(--admin-muted);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.record-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 16px;
+}
+
+.record-actions button {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.edit-record {
+    background: #eee5d5;
+    color: var(--admin-brown);
+}
+
+.delete-record {
+    background: #f6e5df;
+    color: #a33c32;
+}
+
+.delete-confirm {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f8eee8;
+    color: var(--admin-brown);
+    font-size: 12px;
+}
+
+.delete-confirm button {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.confirm-delete {
+    background: #a33c32;
+    color: white;
+}
+
+.cancel-delete {
+    background: #eee5d5;
+    color: var(--admin-brown);
+}
+
+.empty-records {
+    padding: 25px;
+    text-align: center;
+    color: var(--admin-muted);
+    background: #f8f2e8;
+    border-radius: 10px;
+}
+
+.admin-notice {
+    padding: 20px 23px;
+    background: #eee7d8;
+    border-left: 4px solid var(--admin-gold);
+    border-radius: 8px;
+    color: var(--admin-brown);
+}
+
+.admin-notice p {
+    margin-bottom: 0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.admin-footer {
+    padding: 22px;
+    background: var(--admin-brown);
+    color: #fff5e8;
+    text-align: center;
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+    .admin-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .admin-navbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-navbar nav {
+        gap: 15px;
+    }
+
+    .admin-container {
+        width: 92%;
+        padding-top: 35px;
+    }
+
+    .admin-panel {
+        padding: 20px;
+    }
+
+    .admin-form-grid,
+    .destination-records {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-field.full-width {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 400px) {
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-actions {
+        flex-direction: column;
+    }
+
+    .admin-form-actions button {
+        width: 100%;
+    }
+}

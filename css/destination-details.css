@@ -1,0 +1,364 @@
+
+/* =========================================
+   LOCALLOOP - DESTINATION DETAILS
+   Rustic Karnataka Theme
+========================================= */
+
+:root {
+    --detail-brown: #493526;
+    --detail-terracotta: #A65F3F;
+    --detail-gold: #C69A45;
+    --detail-cream: #F7F1E5;
+    --detail-sage: #78846A;
+    --detail-text: #30291F;
+    --detail-white: #fffdf8;
+}
+
+/* GENERAL */
+
+body {
+    background: var(--detail-cream);
+    color: var(--detail-text);
+}
+
+.detail-hero {
+    min-height: 390px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 78% 20%, rgba(198,154,69,.35), transparent 28%),
+        linear-gradient(120deg, #30291F, #76543B 55%, #A65F3F);
+    color: white;
+}
+
+.detail-hero::before,
+.detail-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.detail-hero::before {
+    width: 420px;
+    height: 420px;
+    right: -80px;
+    top: -180px;
+}
+
+.detail-hero::after {
+    width: 280px;
+    height: 280px;
+    right: 70px;
+    top: -110px;
+}
+
+.detail-hero-overlay {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 55px 0 65px;
+    background: linear-gradient(transparent, rgba(25,19,14,.35));
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 38px;
+    color: #fff5df;
+    text-decoration: none;
+    font-size: .95rem;
+    transition: color .2s ease;
+}
+
+.back-link:hover {
+    color: #f2c879;
+}
+
+.detail-category {
+    display: block;
+    width: fit-content;
+    margin-bottom: 15px;
+    padding: 7px 15px;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 30px;
+    background: rgba(255,255,255,.12);
+    color: #fff5df;
+    font-size: .8rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.detail-hero h1 {
+    margin: 0 0 12px;
+    color: white;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.1;
+}
+
+.detail-hero p {
+    margin: 0;
+    color: #f6e9d5;
+    font-size: 1.05rem;
+}
+
+/* CONTENT LAYOUT */
+
+.detail-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, .9fr);
+    gap: 28px;
+    padding-top: 55px;
+    padding-bottom: 65px;
+    align-items: start;
+}
+
+.detail-main,
+.detail-sidebar {
+    display: grid;
+    gap: 24px;
+}
+
+.detail-sidebar {
+    position: sticky;
+    top: 25px;
+}
+
+.detail-card {
+    padding: 30px;
+    border: 1px solid rgba(73,53,38,.1);
+    border-radius: 16px;
+    background: var(--detail-white);
+    box-shadow: 0 8px 28px rgba(73,53,38,.06);
+}
+
+.section-eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--detail-terracotta);
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.detail-card h2 {
+    margin: 0 0 18px;
+    color: var(--detail-brown);
+    font-size: 1.55rem;
+}
+
+.detail-card p {
+    color: #6c6257;
+    line-height: 1.8;
+}
+
+/* ATTRACTIONS */
+
+.attractions-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.attractions-list li {
+    position: relative;
+    padding: 13px 14px 13px 36px;
+    border-radius: 9px;
+    background: #f5eee2;
+    color: var(--detail-brown);
+    line-height: 1.5;
+}
+
+.attractions-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 14px;
+    color: var(--detail-gold);
+}
+
+/* VISITOR INFORMATION */
+
+.visitor-info {
+    display: grid;
+    gap: 20px;
+}
+
+.visitor-info > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.info-icon {
+    display: grid;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    place-items: center;
+    border-radius: 12px;
+    background: #f2e8d7;
+    font-size: 1.2rem;
+}
+
+.visitor-info strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--detail-brown);
+}
+
+.visitor-info p {
+    margin: 0;
+    font-size: .94rem;
+}
+
+/* MAP */
+
+.map-card {
+    padding: 24px;
+}
+
+#detailMap {
+    width: 100%;
+    height: 260px;
+    margin: 12px 0 18px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #e8e0d2;
+    z-index: 1;
+}
+
+.detail-button {
+    display: inline-flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    background: var(--detail-terracotta);
+    color: white;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.detail-button:hover {
+    background: var(--detail-brown);
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    background: var(--detail-sage);
+}
+
+.secondary-button:hover {
+    background: #59634d;
+}
+
+/* PLANNER CARD */
+
+.planner-card {
+    background: #efe5d2;
+    border-color: rgba(198,154,69,.25);
+}
+
+.planner-icon {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 2rem;
+}
+
+.planner-card h2 {
+    font-size: 1.4rem;
+}
+
+.planner-card p {
+    margin-bottom: 22px;
+}
+
+/* NOT FOUND */
+
+.detail-not-found {
+    padding-top: 60px;
+    padding-bottom: 70px;
+}
+
+.detail-not-found .detail-card {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.detail-not-found .detail-button {
+    max-width: 230px;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+
+.site-footer {
+    padding: 25px 15px;
+    background: var(--detail-brown);
+    color: #f7f1e5;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .detail-content {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-sidebar {
+        position: static;
+    }
+
+    .detail-hero {
+        min-height: 340px;
+    }
+}
+
+@media (max-width: 550px) {
+    .detail-hero {
+        min-height: 310px;
+    }
+
+    .detail-hero-overlay {
+        padding: 35px 0 45px;
+    }
+
+    .back-link {
+        margin-bottom: 30px;
+    }
+
+    .detail-content {
+        padding-top: 30px;
+        padding-bottom: 40px;
+    }
+
+    .detail-card {
+        padding: 22px;
+    }
+
+    .attractions-list {
+        grid-template-columns: 1fr;
+    }
+
+    #detailMap {
+        height: 230px;
+    }
+}

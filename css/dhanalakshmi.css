@@ -1040,3 +1040,127 @@ h2 {
     }
 
 }
+
+
+/* =================================
+   DESTINATION MAP
+================================= */
+
+.destination-map-section {
+    padding: 65px 7%;
+    background: #f7f1e5;
+}
+
+.destination-map-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 30px;
+}
+
+.destination-map-heading h2 {
+    color: #493526;
+    margin-bottom: 12px;
+}
+
+.destination-map-heading p {
+    color: #76543b;
+    line-height: 1.7;
+}
+
+#destinationMap {
+    width: 100%;
+    height: 460px;
+    border-radius: 18px;
+    border: 2px solid #c69a45;
+    z-index: 1;
+}
+
+.map-note {
+    text-align: center;
+    margin-top: 12px;
+    color: #76543b;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+
+    .destination-map-section {
+        padding: 45px 5%;
+    }
+
+    #destinationMap {
+        height: 350px;
+    }
+
+}
+
+/* MAP POPUP */
+
+.map-popup h3 {
+    color: #493526;
+    margin-bottom: 8px;
+}
+
+.map-popup p {
+    margin-bottom: 8px;
+    color: #76543b;
+    line-height: 1.5;
+}
+
+.map-popup a {
+    color: #a65f3f;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.map-popup a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   DESTINATION DETAILS LINKS
+===================================== */
+
+.destination-details-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14px;
+    margin-right: 9px;
+    padding: 11px 16px;
+    background: var(--earth);
+    color: var(--light-cream);
+    border: 1px solid var(--earth);
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.destination-details-link:hover {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.destination-details-link:focus-visible {
+    outline: 3px solid var(--mustard);
+    outline-offset: 3px;
+}
+
+.place-details .place-link {
+    margin-top: 14px;
+}
+
+@media (max-width: 650px) {
+    .destination-details-link {
+        padding: 10px 13px;
+        font-size: 11px;
+    }
+}

@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Local Guides | LocalLoop Karnataka</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/shivteja.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">Local<span>Loop</span></a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="destinations.html">Destinations</a>
+            <a href="homestays.html">Homestays</a>
+            <a href="guides.html" class="active">Local Guides</a>
+            <a href="experiences.html">Experiences</a>
+            <a href="planner.html">Trip Planner</a>
+        </nav>
+
+        <a href="planner.html" class="nav-button">Plan Your Trip</a>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="guide-hero">
+
+        <h1>Explore Karnataka With Locals.</h1>
+
+        <p>
+            Meet passionate local guides who help you discover
+            hidden places, fascinating stories and the true culture
+            of Karnataka.
+        </p>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="guide-intro">
+
+        <h2>Meet Your Local Explorers</h2>
+
+        <p>
+            A destination becomes more meaningful when explored
+            through the eyes of someone who knows it best.
+            Discover local culture, traditions, nature and
+            unforgettable experiences with our sample guide profiles.
+        </p>
+
+    </section>
+
+
+    <!-- GUIDES SECTION -->
+    <section class="section-padding">
+
+        <div class="stay-section-heading">
+
+            <h2>Discover Our Local Guides</h2>
+
+            <p>
+                Find a guide based on your interests and
+                preferred travel experiences.
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+        <div class="stay-controls">
+
+            <input
+                type="text"
+                id="guideSearch"
+                placeholder="Search guides or specialities..."
+                aria-label="Search local guides"
+            >
+
+            <select id="guideFilter" aria-label="Filter by speciality">
+
+                <option value="all">All Specialities</option>
+                <option value="culture">Culture & Heritage</option>
+                <option value="nature">Nature & Wildlife</option>
+                <option value="adventure">Adventure</option>
+                <option value="food">Food & Cuisine</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- GUIDE CARDS -->
+        <div class="guide-grid" id="guideGrid">
+
+
+            <!-- GUIDE 1 -->
+            <article class="guide-card" data-speciality="culture">
+
+                <div class="guide-avatar guide-avatar-1">
+                    RK
+                </div>
+
+                <div class="guide-card-content">
+
+                    <h3>Ravi Kumar</h3>
+
+                    <span class="guide-speciality">
+                        Culture & Heritage
+                    </span>
+
+                    <p>
+                        Discover Karnataka's historic landmarks,
+                        traditional architecture and fascinating
+                        local stories.
+                    </p>
+
+                    <p class="stay-location">
+                        Based in Mysuru
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- GUIDE 2 -->
+            <article class="guide-card" data-speciality="nature">
+
+                <div class="guide-avatar guide-avatar-2">
+                    AS
+                </div>
+
+                <div class="guide-card-content">
+
+                    <h3>Ananya Shetty</h3>
+
+                    <span class="guide-speciality">
+                        Nature & Wildlife
+                    </span>
+
+                    <p>
+                        Explore beautiful landscapes, green forests,
+                        scenic trails and the natural beauty
+                        of Karnataka.
+                    </p>
+
+                    <p class="stay-location">
+                        Based in Coorg
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- GUIDE 3 -->
+            <article class="guide-card" data-speciality="adventure">
+
+                <div class="guide-avatar guide-avatar-3">
+                    MP
+                </div>
+
+                <div class="guide-card-content">
+
+                    <h3>Manoj Patil</h3>
+
+                    <span class="guide-speciality">
+                        Adventure
+                    </span>
+
+                    <p>
+                        Discover scenic trekking routes,
+                        outdoor adventures and exciting
+                        travel experiences.
+                    </p>
+
+                    <p class="stay-location">
+                        Based in Chikkamagaluru
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- GUIDE 4 -->
+            <article class="guide-card" data-speciality="food">
+
+                <div class="guide-avatar guide-avatar-4">
+                    SN
+                </div>
+
+                <div class="guide-card-content">
+
+                    <h3>Shreya Naik</h3>
+
+                    <span class="guide-speciality">
+                        Food & Cuisine
+                    </span>
+
+                    <p>
+                        Explore Karnataka's traditional food,
+                        regional flavours and local culinary
+                        traditions.
+                    </p>
+
+                    <p class="stay-location">
+                        Based in Mangaluru
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <!-- NO RESULTS -->
+        <div class="stay-no-results" id="guideNoResults">
+
+            <h3>No guides found!</h3>
+
+            <p>
+                Try another search or select a different speciality.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHY LOCAL GUIDES -->
+    <section class="stay-why">
+
+        <h2>Why Explore With Local Guides?</h2>
+
+        <p>
+            Go beyond sightseeing and discover the stories,
+            traditions and hidden beauty of every destination.
+        </p>
+
+        <div class="stay-benefits">
+
+            <div>
+                <h3>Local Knowledge</h3>
+
+                <p>
+                    Learn about places through people who understand
+                    their history and culture.
+                </p>
+            </div>
+
+            <div>
+                <h3>Meaningful Experiences</h3>
+
+                <p>
+                    Discover local traditions and experiences
+                    beyond ordinary tourism.
+                </p>
+            </div>
+
+            <div>
+                <h3>Support Local Talent</h3>
+
+                <p>
+                    Give local guides and communities more
+                    opportunities through tourism.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="guide-intro">
+
+        <h2>Ready to Explore Karnataka?</h2>
+
+        <p>
+            Choose your favourite destinations and start
+            planning your next memorable journey.
+        </p>
+
+        <a href="planner.html" class="nav-button">
+            Plan Your Trip
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-main">
+
+            <div>
+
+                <a href="index.html" class="footer-logo">
+                    LocalLoop
+                </a>
+
+                <p>
+                    Discover Karnataka. Experience locally.
+                    Travel meaningfully.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="index.html">Home</a>
+                <a href="destinations.html">Destinations</a>
+                <a href="homestays.html">Homestays</a>
+                <a href="guides.html">Local Guides</a>
+                <a href="experiences.html">Experiences</a>
+                <a href="planner.html">Trip Planner</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 LocalLoop Karnataka. All rights reserved.</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/shivteja.js"></script>
+
+</body>
+</html>
