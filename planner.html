@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trip Planner | LocalLoop Karnataka</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/nisha.css">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">Local<span>Loop</span></a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="destinations.html">Destinations</a>
+            <a href="homestays.html">Homestays</a>
+            <a href="guides.html">Local Guides</a>
+            <a href="experiences.html">Experiences</a>
+            <a href="planner.html" class="active">Trip Planner</a>
+        </nav>
+
+        <a href="destinations.html" class="nav-button">Explore Places</a>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="planner-hero">
+
+        <h1>Your Journey, Your Way.</h1>
+
+        <p>
+            Discover Karnataka, choose your favourite places
+            and create your own travel itinerary.
+        </p>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="nisha-intro">
+
+        <h2>Plan Your Karnataka Adventure</h2>
+
+        <p>
+            Select your locality, interests and travel duration.
+            LocalLoop will help you organize your selected
+            destinations into a simple day-wise travel plan.
+        </p>
+
+    </section>
+
+
+    <!-- PLANNER -->
+    <section class="planner-section">
+
+        <div class="planner-heading">
+
+            <h2>Create Your Travel Plan</h2>
+
+            <p>Personalize your journey in a few simple steps.</p>
+
+        </div>
+
+
+        <div class="planner-layout">
+
+
+            <!-- PLANNER FORM -->
+            <div class="planner-form">
+
+                <h3>1. Traveller Details</h3>
+
+                <label for="travellerName">Your Name</label>
+
+                <input
+                    type="text"
+                    id="travellerName"
+                    placeholder="Enter your name"
+                >
+
+
+                <h3>2. Select Your Locality</h3>
+
+                <label for="plannerLocality">Choose a locality</label>
+
+                <select id="plannerLocality">
+
+                    <option value="">Select a locality</option>
+                    <option value="Coorg">Coorg</option>
+                    <option value="Mysuru">Mysuru</option>
+                    <option value="Gokarna">Gokarna</option>
+                    <option value="Hampi">Hampi</option>
+                    <option value="Chikkamagaluru">Chikkamagaluru</option>
+                    <option value="Shivamogga">Shivamogga</option>
+
+                </select>
+
+
+                <h3>3. Choose Your Interests</h3>
+
+                <p>Select the experiences you enjoy:</p>
+
+                <div class="planner-destinations">
+
+                    <label>
+                        <input type="checkbox" name="interest" value="nature">
+                        Nature
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="interest" value="heritage">
+                        Heritage
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="interest" value="beaches">
+                        Beaches
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="interest" value="adventure">
+                        Adventure
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="interest" value="food">
+                        Food
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="interest" value="culture">
+                        Culture
+                    </label>
+
+                </div>
+
+
+                <h3>4. Add Destinations</h3>
+
+                <label for="destinationPicker">
+                    Available destinations
+                </label>
+
+                <select id="destinationPicker">
+
+                    <option value="">Select a locality first</option>
+
+                </select>
+
+                <button type="button" id="addDestination" class="nav-button">
+                    + Add Destination
+                </button>
+
+
+                <div class="planner-selected">
+
+                    <h4>Selected Destinations</h4>
+
+                    <div id="itineraryList">
+
+                        <p>No destinations added yet.</p>
+
+                    </div>
+
+                </div>
+
+
+                <h3>5. Trip Preferences</h3>
+
+                <label for="tripDays">Number of Travel Days</label>
+
+                <select id="tripDays">
+
+                    <option value="1">1 Day</option>
+                    <option value="2" selected>2 Days</option>
+                    <option value="3">3 Days</option>
+                    <option value="4">4 Days</option>
+                    <option value="5">5 Days</option>
+                    <option value="6">6 Days</option>
+                    <option value="7">7 Days</option>
+
+                </select>
+
+
+                <label for="travelStyle">Travel Style</label>
+
+                <select id="travelStyle">
+
+                    <option value="budget">Budget Friendly</option>
+                    <option value="standard" selected>Standard</option>
+                    <option value="premium">Premium</option>
+
+                </select>
+
+
+                <div class="planner-actions">
+
+                    <button type="button" id="calculateTrip">
+                        Generate My Itinerary
+                    </button>
+
+                    <button
+                        type="button"
+                        id="resetTrip"
+                        class="reset-button"
+                    >
+                        Reset
+                    </button>
+
+                </div>
+
+                <p id="plannerError" class="planner-error"></p>
+
+            </div>
+
+
+            <!-- RESULTS -->
+            <div class="planner-result">
+
+                <h3>Your Travel Summary</h3>
+
+                <p id="resultGreeting">
+                    Your travel plan will appear here.
+                </p>
+
+                <div class="budget-row">
+                    <span>Locality</span>
+                    <strong id="resultLocality">—</strong>
+                </div>
+
+                <div class="budget-row">
+                    <span>Destinations</span>
+                    <strong id="resultDestinations">—</strong>
+                </div>
+
+                <div class="budget-row">
+                    <span>Duration</span>
+                    <strong id="resultDays">—</strong>
+                </div>
+
+                <div class="budget-row">
+                    <span>Travel Style</span>
+                    <strong id="resultStyle">—</strong>
+                </div>
+
+
+                <div class="planner-budget">
+
+                    <h4>Estimated Budget</h4>
+
+                    <div class="budget-row">
+                        <span>Accommodation</span>
+                        <strong id="stayCost">₹0</strong>
+                    </div>
+
+                    <div class="budget-row">
+                        <span>Food</span>
+                        <strong id="foodCost">₹0</strong>
+                    </div>
+
+                    <div class="budget-row">
+                        <span>Local Travel</span>
+                        <strong id="travelCost">₹0</strong>
+                    </div>
+
+                    <div class="budget-row">
+                        <span>Activities</span>
+                        <strong id="activityCost">₹0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="budget-total">
+
+                    <span>Estimated Total</span>
+
+                    <h2 id="resultBudget">₹0</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DAY-WISE ITINERARY -->
+        <div class="planner-itinerary">
+
+            <h2>Your Day-wise Itinerary</h2>
+
+            <p>
+                Your selected destinations will be organized
+                into a suggested travel sequence.
+            </p>
+
+            <div id="itineraryOutput">
+
+                <p>Your generated itinerary will appear here.</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- TRAVEL TIPS -->
+        <div class="planner-tips">
+
+            <h3>Travel Tips</h3>
+
+            <ul>
+                <li>Check destination timings before visiting.</li>
+                <li>Keep some extra money for unexpected expenses.</li>
+                <li>Respect local traditions and cultural practices.</li>
+                <li>Support local homestays, guides and businesses.</li>
+            </ul>
+
+        </div>
+
+
+        <p class="planner-disclaimer">
+            Note: Itineraries are suggested arrangements, not
+            verified route optimizations. Budget figures are
+            illustrative estimates and not live prices.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-main">
+
+            <div>
+
+                <a href="index.html" class="footer-logo">
+                    LocalLoop
+                </a>
+
+                <p>
+                    Discover Karnataka. Experience locally.
+                    Travel meaningfully.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="index.html">Home</a>
+                <a href="destinations.html">Destinations</a>
+                <a href="homestays.html">Homestays</a>
+                <a href="guides.html">Local Guides</a>
+                <a href="experiences.html">Experiences</a>
+                <a href="planner.html">Trip Planner</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 LocalLoop Karnataka. All rights reserved.</p>
+        </div>
+
+    </footer>
+
+
+    <script src="js/planner.js"></script>
+
+</body>
+</html>

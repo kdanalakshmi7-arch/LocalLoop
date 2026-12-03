@@ -1,0 +1,623 @@
+
+/* =========================================
+   LOCALLOOP - NISHA CSS
+   EXPERIENCES & TRIP PLANNER
+   Rustic Karnataka Theme
+========================================= */
+
+:root {
+    --nisha-brown: #493526;
+    --nisha-light-brown: #76543B;
+    --nisha-terracotta: #A65F3F;
+    --nisha-gold: #C69A45;
+    --nisha-cream: #F7F1E5;
+    --nisha-sage: #78846A;
+    --nisha-charcoal: #30291F;
+}
+
+/* =========================================
+   PAGE HERO SECTIONS
+========================================= */
+
+.experience-hero,
+.planner-hero {
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 85px 8%;
+    color: var(--nisha-cream);
+    background:
+        linear-gradient(rgba(48, 41, 31, 0.68), rgba(48, 41, 31, 0.75)),
+        url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=85") center/cover;
+}
+
+.experience-hero h1,
+.planner-hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    margin-bottom: 16px;
+}
+
+.experience-hero p,
+.planner-hero p {
+    max-width: 700px;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* =========================================
+   INTRO SECTION
+========================================= */
+
+.nisha-intro {
+    max-width: 850px;
+    margin: auto;
+    padding: 65px 24px 35px;
+    text-align: center;
+}
+
+.nisha-intro h2 {
+    color: var(--nisha-brown);
+    margin-bottom: 16px;
+}
+
+.nisha-intro p {
+    color: var(--nisha-charcoal);
+    line-height: 1.8;
+}
+
+/* =========================================
+   EXPERIENCES SECTION
+========================================= */
+
+.experience-section {
+    padding: 55px 6% 75px;
+}
+
+.experience-section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.experience-section-heading h2 {
+    color: var(--nisha-brown);
+    margin-bottom: 12px;
+}
+
+/* Experience filter buttons */
+
+.experience-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.experience-filter {
+    padding: 11px 23px;
+    border: 1px solid #d8c9b5;
+    border-radius: 30px;
+    background: #fffdf8;
+    color: var(--nisha-brown);
+    font: inherit;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.experience-filter:hover,
+.experience-filter.active {
+    background: var(--nisha-terracotta);
+    border-color: var(--nisha-terracotta);
+    color: white;
+}
+
+/* Experience cards */
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.experience-card {
+    background: #fffdf8;
+    border: 1px solid #eadfce;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(73, 53, 38, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.experience-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(73, 53, 38, 0.13);
+}
+
+.experience-image {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.experience-food {
+    background-image: url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85");
+}
+
+.experience-yakshagana {
+    background-image: url("https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=900&q=85");
+}
+
+.experience-nature {
+    background-image: url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=85");
+}
+
+.experience-art {
+    background-image: url("https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=900&q=85");
+}
+
+.experience-mysuru {
+    background-image: url("https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=900&q=85");
+}
+
+.experience-coffee {
+    background-image: url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=85");
+}
+
+.experience-card-content {
+    padding: 22px;
+}
+
+.experience-card h3 {
+    color: var(--nisha-brown);
+    margin-bottom: 10px;
+}
+
+.experience-card p {
+    color: #6c6257;
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.experience-category {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #eee6d8;
+    color: var(--nisha-terracotta);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Empty experience results */
+
+.experience-empty {
+    display: none;
+    text-align: center;
+    padding: 35px 20px;
+    color: var(--nisha-light-brown);
+}
+
+/* Highlight section */
+
+.experience-highlight {
+    background: #eee7d9;
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.experience-highlight h2 {
+    color: var(--nisha-brown);
+    margin-bottom: 15px;
+}
+
+.experience-highlight p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* =========================================
+   TRIP PLANNER
+========================================= */
+
+.planner-section {
+    padding: 65px 6% 80px;
+}
+
+.planner-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.planner-heading h2 {
+    color: var(--nisha-brown);
+    margin-bottom: 12px;
+}
+
+.planner-heading p {
+    color: #6c6257;
+    line-height: 1.7;
+}
+
+/* Main planner layout */
+
+.planner-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 30px;
+    align-items: start;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* Planner form */
+
+.planner-form,
+.planner-result {
+    background: #fffdf8;
+    border: 1px solid #eadfce;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(73, 53, 38, 0.07);
+}
+
+.planner-form h3,
+.planner-result h3 {
+    color: var(--nisha-brown);
+    margin-bottom: 22px;
+}
+
+.planner-form label {
+    display: block;
+    color: var(--nisha-charcoal);
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.planner-form input[type="text"],
+.planner-form input[type="number"],
+.planner-form select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d8c9b5;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--nisha-charcoal);
+    font: inherit;
+    margin-bottom: 22px;
+    outline: none;
+}
+
+.planner-form input:focus,
+.planner-form select:focus {
+    border-color: var(--nisha-terracotta);
+    box-shadow: 0 0 0 3px rgba(166, 95, 63, 0.12);
+}
+
+/* Destination checkboxes */
+
+.planner-destinations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 12px 0 25px;
+}
+
+.planner-destinations label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px;
+    border: 1px solid #eadfce;
+    border-radius: 8px;
+    background: #faf6ee;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.planner-destinations input {
+    accent-color: var(--nisha-terracotta);
+    width: 17px;
+    height: 17px;
+}
+
+/* Planner buttons */
+
+.planner-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.planner-actions button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 8px;
+    background: var(--nisha-terracotta);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.planner-actions button:hover {
+    background: var(--nisha-brown);
+    transform: translateY(-2px);
+}
+
+.planner-actions .reset-button {
+    background: #e9dfd0;
+    color: var(--nisha-brown);
+}
+
+.planner-actions .reset-button:hover {
+    background: #d9c9b4;
+}
+
+/* Planner results */
+
+.planner-result {
+    background: #f2ecdf;
+}
+
+.planner-result p {
+    color: #625648;
+    line-height: 1.7;
+}
+
+.planner-result h3 {
+    font-size: 1.5rem;
+}
+
+.planner-budget {
+    background: #fffdf8;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 22px;
+}
+
+.planner-budget h4 {
+    color: var(--nisha-brown);
+    margin-bottom: 15px;
+}
+
+.budget-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee4d5;
+    color: #625648;
+}
+
+.budget-row:last-child {
+    border-bottom: none;
+}
+
+.budget-total {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #d8c9b5;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--nisha-brown);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* Planner error message */
+
+.planner-error {
+    display: none;
+    color: #a33f32;
+    background: #f9e7e2;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+/* Travel tips */
+
+.planner-tips {
+    max-width: 1000px;
+    margin: 45px auto 0;
+    padding: 30px;
+    background: #eee7d9;
+    border-radius: 14px;
+}
+
+.planner-tips h3 {
+    color: var(--nisha-brown);
+    margin-bottom: 15px;
+}
+
+.planner-tips ul {
+    padding-left: 22px;
+    color: #625648;
+    line-height: 2;
+}
+
+/* Estimate disclaimer */
+
+.planner-disclaimer {
+    margin-top: 20px;
+    color: #766b5e;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 950px) {
+    .experience-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .planner-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .experience-hero,
+    .planner-hero {
+        min-height: 300px;
+        padding: 65px 22px;
+    }
+
+    .experience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-section {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .planner-form,
+    .planner-result {
+        padding: 22px;
+    }
+
+    .planner-destinations {
+        grid-template-columns: 1fr;
+    }
+
+    .planner-actions {
+        flex-direction: column;
+    }
+
+    .planner-actions button {
+        width: 100%;
+    }
+
+    .budget-row,
+    .budget-total {
+        font-size: 0.9rem;
+    }
+}
+
+/* ===================================
+   LOCALLOOP - ADVANCED TRIP PLANNER
+=================================== */
+
+.planner-selected {
+    margin: 25px 0;
+}
+
+.planner-selected h4 {
+    margin-bottom: 12px;
+}
+
+.planner-selected-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #f7f1e5;
+    border-radius: 10px;
+    flex-wrap: wrap;
+}
+
+.planner-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.planner-item-controls button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #e6d8c2;
+    color: #493526;
+}
+
+.planner-item-controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.planner-item-controls .planner-remove {
+    background: #a65f3f;
+    color: white;
+}
+
+.planner-itinerary {
+    margin-top: 45px;
+}
+
+.planner-itinerary h2 {
+    margin-bottom: 10px;
+}
+
+.planner-day {
+    padding: 22px;
+    margin: 20px 0;
+    background: #f7f1e5;
+    border-left: 4px solid #a65f3f;
+    border-radius: 12px;
+}
+
+.planner-day h3 {
+    margin-bottom: 15px;
+    color: #493526;
+}
+
+.planner-day-place {
+    padding: 14px;
+    margin: 10px 0;
+    background: white;
+    border-radius: 9px;
+}
+
+.planner-day-place p {
+    margin: 6px 0;
+}
+
+.planner-day-place a {
+    color: #a65f3f;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.planner-day-place a:hover {
+    text-decoration: underline;
+}
+
+.planner-selected-item span {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+
+    .planner-selected-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .planner-item-controls {
+        width: 100%;
+    }
+
+    .planner-item-controls button {
+        flex: 1;
+    }
+
+    .planner-day {
+        padding: 15px;
+    }
+
+}

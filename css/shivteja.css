@@ -1,0 +1,313 @@
+
+/* =========================================
+   LOCALLOOP - SHIVTEJA CSS
+   HOMESTAYS & LOCAL GUIDES
+   Rustic Karnataka Theme
+========================================= */
+
+:root {
+    --stay-brown: #493526;
+    --stay-light-brown: #76543B;
+    --stay-terracotta: #A65F3F;
+    --stay-gold: #C69A45;
+    --stay-cream: #F7F1E5;
+    --stay-sage: #78846A;
+    --stay-charcoal: #30291F;
+}
+
+/* Shared page heroes */
+
+.stay-hero,
+.guide-hero {
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 90px 8%;
+    color: var(--stay-cream);
+    background:
+        linear-gradient(rgba(48, 41, 31, 0.68), rgba(48, 41, 31, 0.72)),
+        url("https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1600&q=85") center/cover;
+}
+
+.stay-hero h1,
+.guide-hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    margin-bottom: 16px;
+}
+
+.stay-hero p,
+.guide-hero p {
+    max-width: 680px;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* Intro sections */
+
+.stay-intro,
+.guide-intro {
+    max-width: 850px;
+    margin: auto;
+    padding: 65px 24px 35px;
+    text-align: center;
+}
+
+.stay-intro h2,
+.guide-intro h2 {
+    color: var(--stay-brown);
+    margin-bottom: 16px;
+}
+
+.stay-intro p,
+.guide-intro p {
+    color: var(--stay-charcoal);
+    line-height: 1.8;
+}
+
+/* Section headings */
+
+.stay-section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.stay-section-heading h2 {
+    color: var(--stay-brown);
+    margin-bottom: 10px;
+}
+
+/* Search and filter controls */
+
+.stay-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 25px auto 40px;
+    padding: 0 20px;
+}
+
+.stay-controls input,
+.stay-controls select {
+    min-width: 220px;
+    padding: 13px 16px;
+    border: 1px solid #d8c9b5;
+    border-radius: 8px;
+    background: #fffdf8;
+    color: var(--stay-charcoal);
+    font: inherit;
+    outline: none;
+}
+
+.stay-controls input:focus,
+.stay-controls select:focus {
+    border-color: var(--stay-terracotta);
+    box-shadow: 0 0 0 3px rgba(166, 95, 63, 0.12);
+}
+
+/* Homestay cards */
+
+.stay-grid,
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+    padding: 0 6% 70px;
+}
+
+.stay-card,
+.guide-card {
+    background: #fffdf8;
+    border: 1px solid #eadfce;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(73, 53, 38, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stay-card:hover,
+.guide-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(73, 53, 38, 0.13);
+}
+
+.stay-image {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.stay-coorg {
+    background-image: url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85");
+}
+
+.stay-chikmagalur {
+    background-image: url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85");
+}
+
+.stay-gokarna {
+    background-image: url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85");
+}
+
+.stay-mysuru {
+    background-image: url("https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=900&q=85");
+}
+
+.stay-card-content,
+.guide-card-content {
+    padding: 22px;
+}
+
+.stay-card h3,
+.guide-card h3 {
+    color: var(--stay-brown);
+    margin-bottom: 10px;
+}
+
+.stay-card p,
+.guide-card p {
+    color: #6c6257;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.stay-location {
+    color: var(--stay-terracotta);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.stay-price {
+    color: var(--stay-sage);
+    font-weight: 700;
+    margin-top: 14px;
+}
+
+/* Guide profiles */
+
+.guide-card {
+    text-align: center;
+}
+
+.guide-avatar {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 28px auto 12px;
+    background: #e9dcc7;
+    color: var(--stay-brown);
+    font-size: 2rem;
+    font-weight: 700;
+    border: 4px solid #f5ead8;
+}
+
+.guide-avatar-1 {
+    background: #e8d5bd;
+}
+
+.guide-avatar-2 {
+    background: #dce3d2;
+}
+
+.guide-avatar-3 {
+    background: #ead8c9;
+}
+
+.guide-avatar-4 {
+    background: #e8dfbd;
+}
+
+.guide-speciality {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #eee6d8;
+    color: var(--stay-terracotta);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 5px 0 12px;
+}
+
+/* Empty search result */
+
+.stay-no-results {
+    text-align: center;
+    padding: 35px 20px;
+    color: var(--stay-light-brown);
+    display: none;
+}
+
+/* Why choose local stays */
+
+.stay-why {
+    background: #eee7d9;
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.stay-why h2 {
+    color: var(--stay-brown);
+    margin-bottom: 18px;
+}
+
+.stay-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.stay-benefits > div {
+    padding: 25px;
+    background: #fffdf8;
+    border-radius: 12px;
+}
+
+.stay-benefits h3 {
+    color: var(--stay-terracotta);
+    margin-bottom: 10px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .stay-grid,
+    .guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stay-benefits {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .stay-hero,
+    .guide-hero {
+        min-height: 300px;
+        padding: 70px 22px;
+    }
+
+    .stay-grid,
+    .guide-grid {
+        grid-template-columns: 1fr;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .stay-controls {
+        flex-direction: column;
+    }
+
+    .stay-controls input,
+    .stay-controls select {
+        width: 100%;
+    }
+}
